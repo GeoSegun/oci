@@ -1,0 +1,7 @@
+tenancy_ocid                    = "ocid1.tenancy.oc1..aaaaaaaaxxxxxxxxxxxxxxx"
+user_ocid                       = "ocid1.user.oc1..aaaaaaaaxxxxxxxxxxxxxxx"
+fingerprint                     = "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx"
+private_key_path                = "/path/to/your/private_key.pem"
+region                          = "eu-frankfurt-1"
+service_account_public_key_path = "/path/to/the/new/user/public_key.pem"
+service_account_email           = "email_of@new_user.com"

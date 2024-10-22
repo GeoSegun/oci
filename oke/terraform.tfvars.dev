@@ -1,0 +1,24 @@
+tenancy_ocid        = "ocid1.tenancy.oc1..aaaaaaaaxxxxxxxxxxxxxxx"
+user_ocid           = "ocid1.user.oc1..aaaaaaaaxxxxxxxxxxxxxxx"
+fingerprint         = "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx"
+private_key_path    = "/path/to/your/private_key.pem"
+region              = "eu-frankfurt-1"
+cluster_name        = "saturn-cluster"
+compartment_id      = "ocid1.compartment.oc1..aaaaaaaaxxxxxxxxxxxxxxx"
+vcn_id              = "ocid1.vcn.oc1..aaaaaaaaxxxxxxxxxxxxxxx"
+kubernetes_version   = "v1.20.7"  # or whichever version you prefer
+node_shape          = "VM.Standard2.1"
+availability_domain = "Uocm:EU-FRANKFURT-1-AD-1"
+node_pool_size      = 2
+
+# List of public subnet OCIDs
+public_subnet_ids   = [
+  "ocid1.subnet.oc1..aaaaaaaaxxxxxxxxxxxxxxx",
+  "ocid1.subnet.oc1..aaaaaaaaxxxxxxxxxxxxxxx"
+]
+
+# List of private subnet OCIDs
+private_subnet_ids  = [
+  "ocid1.subnet.oc1..aaaaaaaaxxxxxxxxxxxxxxx",
+  "ocid1.subnet.oc1..aaaaaaaaxxxxxxxxxxxxxxx"
+]
