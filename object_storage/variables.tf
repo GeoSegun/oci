@@ -21,7 +21,7 @@ variable "saturn_bucket_name" {
 variable "object_storage_enabled" {
   description = "Flag to enable or disable object storage lifecycle"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "object_storage_upload_expiration_days" {
