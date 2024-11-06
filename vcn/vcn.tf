@@ -4,10 +4,6 @@ locals {
   vcn_name = "${var.cluster_name}-vcn"
 }
 
-provider "oci" {
-  region           = var.region
-}
-
 resource "oci_core_vcn" "vcn" {
   cidr_block     = var.vcn_cidr
   display_name   = local.vcn_name

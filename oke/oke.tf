@@ -1,7 +1,3 @@
-provider "oci" {
-  region           = var.region
-}
-
 locals {
   worker_subnet_id = var.public_subnet_ids[0]
   availability_domain = var.availability_domain != null ? var.availability_domain : data.oci_identity_availability_domains.ADs.availability_domains[0].name
