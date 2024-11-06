@@ -8,6 +8,11 @@ resource "oci_containerengine_cluster" "oke_cluster" {
   vcn_id              = var.vcn_id
   kubernetes_version  = var.kubernetes_version
 
+  endpoint_config {
+    is_public_ip_enabled = true
+    subnet_id            = local.worker_subnet_id
+  }
+
   options {
     add_ons {
       is_kubernetes_dashboard_enabled = true

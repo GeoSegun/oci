@@ -160,14 +160,44 @@ resource "oci_core_security_list" "k8s_api" {
     destination = "0.0.0.0/0"
   }
 
-  # Ingress rule for HTTPS (port 443) to allow traffic from specific CIDRs
   ingress_security_rules {
+    description = "Public Kubernetes API endpoint"
     protocol = "6"  # TCP
     source = "0.0.0.0/0"  # Replace with actual CIDRs for API access
+    source_type = "CIDR_BLOCK"
     tcp_options {
       min = 6443
       max = 6443
     }
+  }
+
+  ingress_security_rules {
+    description = "Kubernetes worker to Kubernetes API 6443"
+    protocol = "6"  # TCP
+    source = var.vcn_cidr
+    source_type = "CIDR_BLOCK"
+    tcp_options {
+      min = 6443
+      max = 6443
+    }
+  }
+
+  ingress_security_rules {
+    description = "Kubernetes worker to Kubernetes API 12250"
+    protocol = "6"  # TCP
+    source = var.vcn_cidr
+    source_type = "CIDR_BLOCK"
+    tcp_options {
+      min = 12250
+      max = 12250
+    }
+  }
+
+  ingress_security_rules {
+    description = "Path Discovery"
+    protocol = "1"  # ICMP
+    source = var.vcn_cidr
+    source_type = "CIDR_BLOCK"
   }
 
   freeform_tags = {
