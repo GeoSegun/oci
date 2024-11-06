@@ -1,7 +1,4 @@
 tenancy_ocid                    = "ocid1.tenancy.oc1..aaaaaaaarcvsjl2ucwfgy2bx44kbnklqomhxdbagqr473szkfitfsenwqrsq"
-user_ocid                       = "ocid1.user.oc1..aaaaaaaabqxxzdqct4tvj26idnwq7n3n46cogxuz2gcxghvzw74v4apdw3na"
-fingerprint                     = "ae:7a:79:97:80:2a:c5:2c:ab:28:94:41:90:7d:07:1d"
-private_key_path                = "/home/hugo/.keys/terraform-user_2024-10-11T16_18_49.777Z.pem"
 region                          = "us-ashburn-1"
 service_account_public_key_path = "/home/hugo/.keys/public_service_account_key.pub"
 service_account_email           = "hugo+ociautomation@saturncloud.io"

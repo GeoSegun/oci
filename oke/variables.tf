@@ -2,18 +2,6 @@ variable "tenancy_ocid" {
   description = "The OCID of the tenancy."
 }
 
-variable "user_ocid" {
-  description = "The OCID of the user."
-}
-
-variable "fingerprint" {
-  description = "The fingerprint for the user."
-}
-
-variable "private_key_path" {
-  description = "The path to the private key for authentication."
-}
-
 variable "region" {
   description = "The region for the resources."
 }

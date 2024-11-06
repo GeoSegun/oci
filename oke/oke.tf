@@ -1,8 +1,4 @@
 provider "oci" {
-  tenancy_ocid     = var.tenancy_ocid
-  user_ocid        = var.user_ocid
-  fingerprint      = var.fingerprint
-  private_key_path = var.private_key_path
   region           = var.region
 }
 
@@ -35,7 +31,7 @@ resource "oci_containerengine_node_pool" "oke_node_pool" {
 
   kubernetes_version  = var.kubernetes_version
   node_source_details {
-    source_type = "IMAGE" 
+    source_type = "IMAGE"
     image_id    = "ocid1.image.oc1.iad.aaaaaaaal5ocygrbx2lfvrnugr6yqlskpomeww6d7pqb3zes2pzho3td4gcq"
   }
 
