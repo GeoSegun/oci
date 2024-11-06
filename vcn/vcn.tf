@@ -29,6 +29,7 @@ resource "oci_core_internet_gateway" "internet_gateway" {
   compartment_id = var.compartment_id
   vcn_id         = oci_core_vcn.vcn.id
   display_name   = "${local.vcn_name}-igw"
+  enabled        = true
 }
 
 # NAT Gateway for private subnets
@@ -46,6 +47,7 @@ resource "oci_core_route_table" "public_route_table" {
 
   route_rules {
     destination = "0.0.0.0/0"
+    destination_type  = "CIDR_BLOCK"
     network_entity_id = oci_core_internet_gateway.internet_gateway.id
   }
 }
@@ -58,6 +60,7 @@ resource "oci_core_route_table" "private_route_table" {
 
   route_rules {
     destination = "0.0.0.0/0"
+    destination_type  = "CIDR_BLOCK"
     network_entity_id = oci_core_nat_gateway.nat_gateway.id
   }
 }
@@ -189,7 +192,6 @@ resource "oci_core_subnet" "public_subnets" {
   vcn_id               = oci_core_vcn.vcn.id
   cidr_block           = element(var.public_subnet_cidrs, count.index)
   display_name         = "${local.vcn_name}-public-subnet-${count.index + 1}"
-  availability_domain  = null
   route_table_id       = oci_core_route_table.public_route_table.id
   security_list_ids    = [
     oci_core_security_list.public_security_list.id,
@@ -211,7 +213,6 @@ resource "oci_core_subnet" "private_subnets" {
   vcn_id               = oci_core_vcn.vcn.id
   cidr_block           = element(var.private_subnet_cidrs, count.index)
   display_name         = "${local.vcn_name}-private-subnet-${count.index + 1}"
-  availability_domain  = null
   route_table_id       = oci_core_route_table.private_route_table.id
   security_list_ids    = [
     oci_core_security_list.private_security_list.id,

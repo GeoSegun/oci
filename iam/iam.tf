@@ -89,3 +89,30 @@ resource "oci_identity_policy" "networking_policy" {
     oci_identity_compartment.worker_compartment
   ]
 }
+
+resource "oci_identity_policy" "vcns_nat_management" {
+  compartment_id = var.tenancy_ocid  # Or the specific compartment where the VCN is being created
+  name           = "vcn-nat-management-policy"
+  description    = "Allow group to manage VCNs, subnets, gateways, and NAT gateways"
+  statements     = [
+    "Allow group ${oci_identity_group.automation_group.name} to manage virtual-network-family in compartment ${oci_identity_compartment.worker_compartment.name}"
+  ]
+}
+
+resource "oci_identity_policy" "subnets_route_tables_policy" {
+  compartment_id = oci_identity_compartment.worker_compartment.id
+  name           = "subnets-route-tables-policy"
+  description    = "Allow group to manage subnets, route tables, and security lists"
+  statements     = [
+    "Allow group ${oci_identity_group.automation_group.name} to manage virtual-network-family in compartment ${oci_identity_compartment.worker_compartment.name}"
+  ]
+}
+
+resource "oci_identity_policy" "tenancy_networking_policy" {
+  compartment_id = var.tenancy_ocid  # Apply to the root compartment
+  name           = "tenancy-networking-policy"
+  description    = "Allow automation group to manage networking resources in the entire tenancy"
+  statements     = [
+    "Allow group ${oci_identity_group.automation_group.name} to manage virtual-network-family in tenancy"
+  ]
+}
