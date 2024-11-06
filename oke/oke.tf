@@ -2,6 +2,11 @@ provider "oci" {
   region           = var.region
 }
 
+locals {
+  worker_subnet_id = var.public_subnet_ids[0]
+  availability_domain = var.availability_domain != null ? var.availability_domain : data.oci_identity_availability_domains.ADs.availability_domains[0].name
+}
+
 resource "oci_containerengine_cluster" "oke_cluster" {
   name                = var.cluster_name
   compartment_id      = var.compartment_id
@@ -29,10 +34,11 @@ data "oci_identity_availability_domains" "ADs" {
 }
 
 resource "oci_containerengine_node_pool" "oke_node_pool" {
-  name           = "${var.cluster_name}-node-pool"
+  name           = "test-node-pool"
   compartment_id = var.compartment_id
   cluster_id     = oci_containerengine_cluster.oke_cluster.id
   node_shape     = var.node_shape
+  ssh_public_key = var.ssh_public_key
 
   kubernetes_version  = var.kubernetes_version
   node_source_details {
@@ -42,15 +48,20 @@ resource "oci_containerengine_node_pool" "oke_node_pool" {
 
   node_config_details {
     # Specify multiple placement configs for private subnets
-    dynamic "placement_configs" {
-      for_each = var.public_subnet_ids
-      content {
-        availability_domain = data.oci_identity_availability_domains.ADs.availability_domains[0].name
-        subnet_id          = placement_configs.value
-      }
+    placement_configs {
+      availability_domain = local.availability_domain
+      subnet_id           = local.worker_subnet_id
+    }
+
+    node_pool_pod_network_option_details {
+      cni_type = "FLANNEL_OVERLAY"
     }
 
     # Size is required; specify the number of nodes
-    size = var.node_pool_size
+    size = 0
+  }
+
+  lifecycle {
+    ignore_changes = [ node_config_details[0].placement_configs, node_config_details[0].size ]
   }
 }

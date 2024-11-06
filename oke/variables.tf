@@ -30,6 +30,8 @@ variable "node_shape" {
 
 variable "availability_domain" {
   description = "The availability domain where the nodes will be created."
+  nullable    = true
+  default     = null
 }
 
 variable "node_pool_size" {
@@ -45,4 +47,11 @@ variable "public_subnet_ids" {
 variable "private_subnet_ids" {
   description = "A list of OCIDs for the private subnets."
   type        = list(string)
+}
+
+variable "ssh_public_key" {
+  description = "SSH public key for node pools"
+  type        = string
+  nullable    = true
+  default     = null
 }
