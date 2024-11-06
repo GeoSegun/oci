@@ -165,8 +165,8 @@ resource "oci_core_security_list" "k8s_api" {
     protocol = "6"  # TCP
     source = "0.0.0.0/0"  # Replace with actual CIDRs for API access
     tcp_options {
-      min = 443
-      max = 443
+      min = 6443
+      max = 6443
     }
   }
 
