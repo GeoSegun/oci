@@ -125,19 +125,6 @@ resource "oci_core_security_list" "system_nodes" {
     destination = "0.0.0.0/0"
   }
 
-  # Ingress rule for HTTPS (port 443) to allow traffic from specified CIDRs
-  dynamic "ingress_security_rules" {
-    for_each = var.k8s_api_allowed_cidrs
-    content {
-      protocol = "6"  # TCP
-      source = ingress_security_rules.value
-      tcp_options {
-        min = 443
-        max = 443
-      }
-    }
-  }
-
   freeform_tags = {
     "custom_cluster_name" = var.cluster_name
     "custom_role"          = "system-nodes"

@@ -21,7 +21,7 @@ This Terraform configuration will use a user with privileges to create a Virtual
 
 1.  **Configure the required variables:**
     Copy the `terraform.tfvars.dev` as `terraform.tfvars` and update the required variables.
-    
+
     -   `tenancy_ocid`: The OCID of your OCI tenancy.
     -   `user_ocid`: The OCID of the user running this Terraform script.
     -   `fingerprint`: The fingerprint of the API key.
@@ -32,20 +32,19 @@ This Terraform configuration will use a user with privileges to create a Virtual
     -   `public_subnet_cidrs` (Optional. Default: ["10.0.1.0/24", "10.0.2.0/24"]): A list of CIDR blocks for the public subnets within the VCN. Public subnets allow access to the internet.
     -   `private_subnet_cidrs` (Optional. Default: ["10.0.3.0/24", "10.0.4.0/24"]): A list of CIDR blocks for the private subnets within the VCN. Private subnets do not have direct internet access.
     -   `cluster_name` (Optional. Default: "my-cluster"): The name to assign to the Kubernetes cluster.
-    -   `k8s_api_allowed_cidrs` (Optional. Default: ["0.0.0.0/0"]): A list of CIDR blocks allowed to access the Kubernetes API. Modify this based on the CIDRs needed for access.
 
 2.  **Run Terraform:**
-    
+
     Initialize Terraform:
-    `terraform init` 
-    
+    `terraform init`
+
     Apply the configuration:
-    `terraform apply` 
+    `terraform apply`
 
 	You will be prompted to confirm the creation of resources. Type `yes` to proceed.
-    
+
 3.  **Outputs:**
-    
+
     After successful execution, the following values will be displayed:
 
     - `vcn_id`: Outputs the OCID of the Virtual Cloud Network (VCN) created by the Terraform configuration.
@@ -55,6 +54,6 @@ This Terraform configuration will use a user with privileges to create a Virtual
 ## Cleanup
 
 To delete the resources created by this Terraform configuration:
-`terraform destroy` 
+`terraform destroy`
 
 You will be prompted to confirm the destruction of resources. Type `yes` to proceed.

@@ -3,6 +3,14 @@ locals {
   availability_domain = var.availability_domain != null ? var.availability_domain : data.oci_identity_availability_domains.ADs.availability_domains[0].name
 }
 
+data "oci_identity_availability_domains" "ADs" {
+  compartment_id = var.tenancy_ocid
+}
+
+data "oci_core_vcn" "vcn" {
+  vcn_id = var.vcn_id
+}
+
 resource "oci_containerengine_cluster" "oke_cluster" {
   name                = var.cluster_name
   compartment_id      = var.compartment_id
@@ -10,12 +18,14 @@ resource "oci_containerengine_cluster" "oke_cluster" {
   kubernetes_version  = var.kubernetes_version
 
   endpoint_config {
-    is_public_ip_enabled = true
+    is_public_ip_enabled = var.k8s_api_public_access
     subnet_id            = local.worker_subnet_id
+    nsg_ids              = [oci_core_network_security_group.k8s_api.id]
   }
 
   options {
     add_ons {
+      # TODO: Disable -> requires replacement
       is_kubernetes_dashboard_enabled = true
       is_tiller_enabled               = false
     }
@@ -23,10 +33,6 @@ resource "oci_containerengine_cluster" "oke_cluster" {
       is_pod_security_policy_enabled = false
     }
   }
-}
-
-data "oci_identity_availability_domains" "ADs" {
-  compartment_id = var.tenancy_ocid
 }
 
 resource "oci_containerengine_node_pool" "oke_node_pool" {

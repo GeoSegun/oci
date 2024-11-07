@@ -36,11 +36,3 @@ variable "cluster_name" {
   type        = string
   default     = "my-cluster"
 }
-
-# New variables for allowed CIDRs and security groups for K8s API access
-
-variable "k8s_api_allowed_cidrs" {
-  description = "A list of CIDRs allowed to access the Kubernetes API"
-  type        = list(string)
-  default     = ["0.0.0.0/0"]  # Modify this to reflect actual CIDRs needed
-}

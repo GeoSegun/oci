@@ -49,6 +49,18 @@ variable "private_subnet_ids" {
   type        = list(string)
 }
 
+variable "k8s_api_public_access" {
+  description = "Allow public access to the kubernetes API"
+  type        = bool
+  default     = true
+}
+
+variable "k8s_api_allowed_cidrs" {
+  description = "A list of CIDRs allowed to access the Kubernetes API"
+  type        = list(string)
+  default     = []
+}
+
 variable "ssh_public_key" {
   description = "SSH public key for node pools"
   type        = string

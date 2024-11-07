@@ -18,3 +18,6 @@ public_subnet_ids = [
 ]
 vcn_id = "ocid1.vcn.oc1.iad.amaaaaaatwha65qa2q6tpvucsmnpkeanfffl3es7b26w6gevuuezzita35kq"
 
+k8s_api_public_access = true
+k8s_api_allowed_cidrs = ["0.0.0.0/0"]
+
