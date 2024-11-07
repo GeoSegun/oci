@@ -6,6 +6,10 @@ data "oci_core_vcn" "vcn" {
   vcn_id = var.vcn_id
 }
 
+data "oci_identity_compartment" "saturn" {
+    id = var.compartment_id
+}
+
 # Used to retrieve available worker node images, k8s versions, shapes...
 data "oci_containerengine_node_pool_option" "oke" {
   node_pool_option_id = oci_containerengine_cluster.oke_cluster.id
@@ -15,6 +19,7 @@ data "oci_containerengine_node_pool_option" "oke" {
 locals {
   worker_subnet_id = var.private_subnet_ids[0]
   control_plane_subnet_id = var.k8s_api_public_access ? var.public_subnet_ids[0] : local.worker_subnet_id
+  compartment_name = data.oci_identity_compartment.saturn.name
 
   availability_domain = var.availability_domain != null ? var.availability_domain : data.oci_identity_availability_domains.ADs.availability_domains[0].name
 

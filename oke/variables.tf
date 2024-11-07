@@ -19,6 +19,17 @@ variable "vcn_id" {
   description = "The OCID of the VCN where the OKE cluster will be created."
 }
 
+variable "saturn_bucket_name" {
+  description = "Object Storage bucket name"
+  type        = string
+}
+
+variable "saturn_repo_name" {
+  description = "Container Registry repo name"
+  type        = string
+  default     = "saturn"
+}
+
 variable "kubernetes_version" {
   description = "The Kubernetes version for the OKE cluster."
   default = "v1.29.1"
@@ -94,4 +105,10 @@ variable "ssh_public_key" {
   type        = string
   nullable    = true
   default     = null
+}
+
+variable "manage_saturn_iam_resources" {
+  description = "Manage IAM policy for Atlas workload identity permissions"
+  type        = bool
+  default     = true
 }

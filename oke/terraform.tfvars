@@ -1,7 +1,8 @@
 tenancy_ocid = "ocid1.tenancy.oc1..aaaaaaaa5u2ejeyktfoyrq5guecsx2uvinwhyd6t4qfr47acfxbcjwivcvha"
 region = "us-ashburn-1"
 compartment_id = "ocid1.compartment.oc1..aaaaaaaao23h56uk5wko6dod2vvtbbt7zwhzs45hhd6cfltl6anmkvhdivqa"
-cluster_name     = "satur-cluster-nvidia-oci"
+cluster_name = "saturn-cluster-nvidia-oci"
+saturn_bucket_name = "saturn-nvidia-oci"
 # availability_domain = "us-ashburn-1-AD-1"
 
 kubernetes_version   = "v1.29.1"  # or whichever version you prefer
