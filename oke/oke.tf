@@ -45,7 +45,7 @@ resource "oci_containerengine_node_pool" "oke_node_pool" {
   kubernetes_version  = var.kubernetes_version
   node_source_details {
     source_type = "IMAGE"
-    image_id    = "ocid1.image.oc1.iad.aaaaaaaal5ocygrbx2lfvrnugr6yqlskpomeww6d7pqb3zes2pzho3td4gcq"
+    image_id    = local.cpu_image_id
   }
 
   node_config_details {
@@ -61,6 +61,11 @@ resource "oci_containerengine_node_pool" "oke_node_pool" {
 
     # Size is required; specify the number of nodes
     size = 0
+
+    # Network security groups
+    nsg_ids = [
+      oci_core_network_security_group.nodes.id
+    ]
   }
 
   lifecycle {

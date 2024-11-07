@@ -61,7 +61,7 @@ resource "oci_core_route_table" "private_route_table" {
 resource "oci_core_security_list" "public_security_list" {
   compartment_id = var.compartment_id
   vcn_id         = oci_core_vcn.vcn.id
-  display_name   = "${local.vcn_name}-public-sg"
+  display_name   = "${local.vcn_name}-public"
 
   # Allow all egress traffic
   egress_security_rules {
@@ -98,94 +98,16 @@ resource "oci_core_security_list" "public_security_list" {
   }
 }
 
-# Security List for private subnets (deny all by default)
+# Security List for private subnets
 resource "oci_core_security_list" "private_security_list" {
   compartment_id = var.compartment_id
   vcn_id         = oci_core_vcn.vcn.id
-  display_name   = "${local.vcn_name}-private-sg"
+  display_name   = "${local.vcn_name}-private"
 
   # Allow all egress traffic
   egress_security_rules {
     protocol = "all"
     destination = "0.0.0.0/0"
-  }
-
-  # No ingress rules by default, i.e., deny all inbound traffic
-}
-
-# Security List for System Nodes (similar to AWS system node security group)
-resource "oci_core_security_list" "system_nodes" {
-  compartment_id = var.compartment_id
-  vcn_id         = oci_core_vcn.vcn.id
-  display_name   = "${local.vcn_name}-system-nodes"
-
-  # Allow all egress traffic
-  egress_security_rules {
-    protocol = "all"
-    destination = "0.0.0.0/0"
-  }
-
-  freeform_tags = {
-    "custom_cluster_name" = var.cluster_name
-    "custom_role"          = "system-nodes"
-  }
-}
-
-# Security List for Kubernetes API
-resource "oci_core_security_list" "k8s_api" {
-  compartment_id = var.compartment_id
-  vcn_id         = oci_core_vcn.vcn.id
-  display_name   = "${local.vcn_name}-k8s-api"
-
-  # Allow all egress traffic
-  egress_security_rules {
-    protocol = "all"
-    destination = "0.0.0.0/0"
-  }
-
-  ingress_security_rules {
-    description = "Public Kubernetes API endpoint"
-    protocol = "6"  # TCP
-    source = "0.0.0.0/0"  # Replace with actual CIDRs for API access
-    source_type = "CIDR_BLOCK"
-    tcp_options {
-      min = 6443
-      max = 6443
-    }
-  }
-
-  ingress_security_rules {
-    description = "Kubernetes worker to Kubernetes API 6443"
-    protocol = "6"  # TCP
-    source = var.vcn_cidr
-    source_type = "CIDR_BLOCK"
-    tcp_options {
-      min = 6443
-      max = 6443
-    }
-  }
-
-  ingress_security_rules {
-    description = "Kubernetes worker to Kubernetes API 12250"
-    protocol = "6"  # TCP
-    source = var.vcn_cidr
-    source_type = "CIDR_BLOCK"
-    tcp_options {
-      min = 12250
-      max = 12250
-    }
-  }
-
-  ingress_security_rules {
-    description = "Path Discovery"
-    protocol = "1"  # ICMP
-    source = var.vcn_cidr
-    source_type = "CIDR_BLOCK"
-  }
-
-  freeform_tags = {
-    "custom_cluster_name" = var.cluster_name
-    "custom_role"          = "k8s-api"
   }
 }
 
@@ -204,8 +126,6 @@ resource "oci_core_subnet" "public_subnets" {
   route_table_id       = oci_core_route_table.public_route_table.id
   security_list_ids    = [
     oci_core_security_list.public_security_list.id,
-    oci_core_security_list.system_nodes.id,  # Add system nodes security list to the public subnet
-    oci_core_security_list.k8s_api.id        # Add Kubernetes API security list to the public subnet
   ]
 
   freeform_tags = {
@@ -225,7 +145,6 @@ resource "oci_core_subnet" "private_subnets" {
   route_table_id       = oci_core_route_table.private_route_table.id
   security_list_ids    = [
     oci_core_security_list.private_security_list.id,
-    oci_core_security_list.system_nodes.id  # Add system nodes security list to the private subnet
   ]
 
   freeform_tags = {
