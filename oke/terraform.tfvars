@@ -7,6 +7,7 @@ cluster_name     = "satur-cluster-nvidia-oci"
 kubernetes_version   = "v1.29.1"  # or whichever version you prefer
 
 node_shape = "VM.Standard2.1"
+# cpu_image_id = "ocid1.image.oc1.iad.aaaaaaaalenaaht4hjtzeeiamhpllbvt4prf4srltfonidzh27jw4ykmn3qa"
 
 private_subnet_ids = [
   "ocid1.subnet.oc1.iad.aaaaaaaaeo4yxstedll3ia5ok47xqroejvlspiy2f7mvb2tp7htcb46kk5ja",
@@ -20,4 +21,3 @@ vcn_id = "ocid1.vcn.oc1.iad.amaaaaaatwha65qa2q6tpvucsmnpkeanfffl3es7b26w6gevuuez
 
 k8s_api_public_access = true
 k8s_api_allowed_cidrs = ["0.0.0.0/0"]
-

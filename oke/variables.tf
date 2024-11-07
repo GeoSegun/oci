@@ -21,7 +21,7 @@ variable "vcn_id" {
 
 variable "kubernetes_version" {
   description = "The Kubernetes version for the OKE cluster."
-  default = "v1.20.7"
+  default = "v1.29.1"
 }
 
 variable "node_shape" {
@@ -32,6 +32,34 @@ variable "availability_domain" {
   description = "The availability domain where the nodes will be created."
   nullable    = true
   default     = null
+}
+
+variable cpu_image_id {
+  description = "The VM image to use for standard nodes"
+  nullable    = true
+  default     = null
+}
+
+variable gpu_image_id {
+  description = "The VM image to use for GPU nodes"
+  nullable    = true
+  default     = null
+}
+
+variable image_search_params {
+  description = "Parameters to use when searching for a VM image ID if not provided explicitly"
+  type = object({
+    os = string
+    os_version = string
+    arch = string
+    image_type = string
+  })
+  default = {
+    os         = "Oracle Linux"
+    os_version = "8.9"
+    arch       = "x86_64"
+    image_type = "oke"
+  }
 }
 
 variable "node_pool_size" {

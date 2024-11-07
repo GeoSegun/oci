@@ -31,3 +31,13 @@ users:
     token: "<YOUR_TOKEN_HERE>"  # You will need to retrieve a token through OCI CLI or API
 EOT
 }
+
+output "cpu_image_id" {
+  description = "VM image ID for CPU nodes"
+  value = local.cpu_image_id
+}
+
+output "gpu_image_id" {
+  description = "VM image ID for GPU nodes"
+  value = local.gpu_image_id
+}
