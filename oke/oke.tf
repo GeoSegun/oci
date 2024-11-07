@@ -1,16 +1,3 @@
-locals {
-  worker_subnet_id = var.public_subnet_ids[0]
-  availability_domain = var.availability_domain != null ? var.availability_domain : data.oci_identity_availability_domains.ADs.availability_domains[0].name
-}
-
-data "oci_identity_availability_domains" "ADs" {
-  compartment_id = var.tenancy_ocid
-}
-
-data "oci_core_vcn" "vcn" {
-  vcn_id = var.vcn_id
-}
-
 resource "oci_containerengine_cluster" "oke_cluster" {
   name                = var.cluster_name
   compartment_id      = var.compartment_id
