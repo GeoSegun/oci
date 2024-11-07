@@ -10,10 +10,13 @@ resource "oci_containerengine_cluster" "oke_cluster" {
     nsg_ids              = [oci_core_network_security_group.k8s_api.id]
   }
 
+  cluster_pod_network_options {
+    cni_type = "FLANNEL_OVERLAY"
+  }
+
   options {
     add_ons {
-      # TODO: Disable -> requires replacement
-      is_kubernetes_dashboard_enabled = true
+      is_kubernetes_dashboard_enabled = false
       is_tiller_enabled               = false
     }
     admission_controller_options {
