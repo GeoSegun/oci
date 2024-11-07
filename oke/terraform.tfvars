@@ -10,14 +10,14 @@ node_shape = "VM.Standard2.1"
 # cpu_image_id = "ocid1.image.oc1.iad.aaaaaaaalenaaht4hjtzeeiamhpllbvt4prf4srltfonidzh27jw4ykmn3qa"
 
 private_subnet_ids = [
-  "ocid1.subnet.oc1.iad.aaaaaaaaeo4yxstedll3ia5ok47xqroejvlspiy2f7mvb2tp7htcb46kk5ja",
-  "ocid1.subnet.oc1.iad.aaaaaaaala4njyfw6k3k37omec4ctmbrh45ynb2hjdogps6qffbrsc5svuza",
+  "ocid1.subnet.oc1.iad.aaaaaaaamr3xkxigmu2r3m266zc4i4vqdboibt3pl5qjddm7qjxs2qsvx7tq",
+  "ocid1.subnet.oc1.iad.aaaaaaaad4ahlkf5v6a4uyn2qpoumhacx7yklw7v4dapzhdclzjhcrgwft4a",
 ]
 public_subnet_ids = [
-  "ocid1.subnet.oc1.iad.aaaaaaaadqiw6rvu5mmmsopyuvsjik5tall4lqicfaugecwufexv4gxpboja",
-  "ocid1.subnet.oc1.iad.aaaaaaaa2ld3aclmwkca3mnruw7zjur32alkm7zvsk5tcfhif75tki7larwa",
+  "ocid1.subnet.oc1.iad.aaaaaaaa34gqhskv3cwndc2otn6sqaiexl4odlc7roihmggvslvfuq4kv4ma",
+  "ocid1.subnet.oc1.iad.aaaaaaaa6t75puja2c44mogqlfytzlew52nujqttldekdrwnofhtxdesfnxq",
 ]
-vcn_id = "ocid1.vcn.oc1.iad.amaaaaaatwha65qa2q6tpvucsmnpkeanfffl3es7b26w6gevuuezzita35kq"
+vcn_id = "ocid1.vcn.oc1.iad.amaaaaaatwha65qa5yhtoklhqvjszei4bjg562sadib47y6d3sx3wu2wudfq"
 
 k8s_api_public_access = true
 k8s_api_allowed_cidrs = ["0.0.0.0/0"]

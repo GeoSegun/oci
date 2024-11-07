@@ -31,6 +31,25 @@ resource "oci_core_nat_gateway" "nat_gateway" {
   display_name   = "${local.vcn_name}-natgw"
 }
 
+# Service Gateway for private subnets
+data "oci_core_services" "all_oci_services" {
+  filter {
+    name   = "name"
+    values = ["All .* Services In Oracle Services Network"]
+    regex  = true
+  }
+}
+
+resource "oci_core_service_gateway" "service_gateway" {
+  compartment_id = var.compartment_id
+  vcn_id         = oci_core_vcn.vcn.id
+  display_name   = "${local.vcn_name}-srvgw"
+
+  services {
+    service_id = lookup(data.oci_core_services.all_oci_services.services[0], "id")
+  }
+}
+
 # Route Table for public subnets
 resource "oci_core_route_table" "public_route_table" {
   vcn_id         = oci_core_vcn.vcn.id
@@ -54,6 +73,13 @@ resource "oci_core_route_table" "private_route_table" {
     destination = "0.0.0.0/0"
     destination_type  = "CIDR_BLOCK"
     network_entity_id = oci_core_nat_gateway.nat_gateway.id
+  }
+
+  route_rules {
+    destination       = lookup(data.oci_core_services.all_oci_services.services[0], "cidr_block")
+    destination_type  = "SERVICE_CIDR_BLOCK"
+    network_entity_id = oci_core_service_gateway.service_gateway.id
+    description       = "All Services in region to Service Gateway"
   }
 }
 
@@ -146,6 +172,8 @@ resource "oci_core_subnet" "private_subnets" {
   security_list_ids    = [
     oci_core_security_list.private_security_list.id,
   ]
+
+  prohibit_public_ip_on_vnic = true
 
   freeform_tags = {
     "custom_cluster_name" = var.cluster_name

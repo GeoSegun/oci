@@ -13,7 +13,9 @@ data "oci_containerengine_node_pool_option" "oke" {
 }
 
 locals {
-  worker_subnet_id = var.public_subnet_ids[0]
+  worker_subnet_id = var.private_subnet_ids[0]
+  control_plane_subnet_id = var.k8s_api_public_access ? var.public_subnet_ids[0] : local.worker_subnet_id
+
   availability_domain = var.availability_domain != null ? var.availability_domain : data.oci_identity_availability_domains.ADs.availability_domains[0].name
 
   k8s_version_num = trimprefix(lower(var.kubernetes_version), "v")

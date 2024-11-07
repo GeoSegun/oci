@@ -6,7 +6,7 @@ resource "oci_containerengine_cluster" "oke_cluster" {
 
   endpoint_config {
     is_public_ip_enabled = var.k8s_api_public_access
-    subnet_id            = local.worker_subnet_id
+    subnet_id            = local.control_plane_subnet_id
     nsg_ids              = [oci_core_network_security_group.k8s_api.id]
   }
 
@@ -59,6 +59,6 @@ resource "oci_containerengine_node_pool" "oke_node_pool" {
   }
 
   lifecycle {
-    ignore_changes = [ node_config_details[0].placement_configs, node_config_details[0].size ]
+    ignore_changes = [ node_config_details[0].size ]
   }
 }
