@@ -22,6 +22,7 @@ resource "oci_containerengine_cluster" "oke_cluster" {
     admission_controller_options {
       is_pod_security_policy_enabled = false
     }
+    service_lb_subnet_ids  = [local.control_plane_subnet_id]
   }
 }
 
