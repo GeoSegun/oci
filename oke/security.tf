@@ -108,3 +108,113 @@ resource "oci_core_network_security_group_security_rule" "k8s_node_icmp" {
       code = 4
     }
 }
+
+/*
+    Kubernetes System Node Network Security Group
+*/
+resource "oci_core_network_security_group" "system" {
+    compartment_id = var.compartment_id
+    vcn_id = var.vcn_id
+
+    display_name = "${var.cluster_name} K8s System Nodes"
+    freeform_tags = {}
+}
+
+resource "oci_core_network_security_group_security_rule" "ingress_lb_to_node" {
+    network_security_group_id = oci_core_network_security_group.system.id
+    direction = "INGRESS"
+    protocol = "6"  # TCP
+    description = "Ingress Load Balancer to node access"
+
+    source = oci_core_network_security_group.ingress_lb.id
+    source_type = "NETWORK_SECURITY_GROUP"
+}
+
+resource "oci_core_network_security_group_security_rule" "ssh_lb_to_node" {
+    network_security_group_id = oci_core_network_security_group.system.id
+    direction = "INGRESS"
+    protocol = "6"  # TCP
+    description = "SSH Load Balancer to node access"
+
+    source = oci_core_network_security_group.ssh_lb.id
+    source_type = "NETWORK_SECURITY_GROUP"
+}
+
+/*
+    Kubernetes Ingress Load Balancer Network Security Group
+*/
+resource "oci_core_network_security_group" "ingress_lb" {
+    compartment_id = var.compartment_id
+    vcn_id = var.vcn_id
+
+    display_name = "${var.cluster_name} K8s Ingress LB"
+    freeform_tags = {}
+}
+
+resource "oci_core_network_security_group_security_rule" "ingress_lb_port_80" {
+    for_each = toset(var.ingress_lb_allowed_cidrs)
+
+    network_security_group_id = oci_core_network_security_group.ingress_lb.id
+    direction = "INGRESS"
+    protocol = "6"  # TCP
+    description = "Ingress remote access from ${each.value} to port 80"
+
+    source = each.value
+    source_type = "CIDR_BLOCK"
+
+    tcp_options {
+        destination_port_range {
+            max = 80
+            min = 80
+        }
+    }
+}
+
+resource "oci_core_network_security_group_security_rule" "ingress_lb_port_443" {
+    for_each = toset(var.ingress_lb_allowed_cidrs)
+
+    network_security_group_id = oci_core_network_security_group.ingress_lb.id
+    direction = "INGRESS"
+    protocol = "6"  # TCP
+    description = "Ingress remote access from ${each.value} to port 443"
+
+    source = each.value
+    source_type = "CIDR_BLOCK"
+
+    tcp_options {
+        destination_port_range {
+            max = 443
+            min = 443
+        }
+    }
+}
+
+/*
+    Kubernetes SSH Load Balancer Network Security Group
+*/
+resource "oci_core_network_security_group" "ssh_lb" {
+    compartment_id = var.compartment_id
+    vcn_id = var.vcn_id
+
+    display_name = "${var.cluster_name} K8s SSH LB"
+    freeform_tags = {}
+}
+
+resource "oci_core_network_security_group_security_rule" "ssh_lb_port_22" {
+    for_each = toset(var.ssh_lb_allowed_cidrs)
+
+    network_security_group_id = oci_core_network_security_group.ssh_lb.id
+    direction = "INGRESS"
+    protocol = "6"  # TCP
+    description = "SSH remote access from ${each.value} to port 22"
+
+    source = each.value
+    source_type = "CIDR_BLOCK"
+
+    tcp_options {
+        destination_port_range {
+            max = 22
+            min = 22
+        }
+    }
+}

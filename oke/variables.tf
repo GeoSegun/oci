@@ -96,6 +96,18 @@ variable "k8s_api_allowed_cidrs" {
   default     = []
 }
 
+variable "ingress_lb_allowed_cidrs" {
+  description = "A list of CIDRs allowed to access the ingress load balancer"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "ssh_lb_allowed_cidrs" {
+  description = "A list of CIDRs allowed to access the SSH load balancer"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
 variable "ssh_public_key" {
   description = "SSH public key for node pools"
   type        = string

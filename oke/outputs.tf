@@ -46,3 +46,13 @@ output "gpu_image_id" {
 #   description = "availability domain"
 #   value       = data.oci_identity_availability_domains.ADs.availability_domains[0].name
 # }
+
+output "ingress_lb_nsg_id" {
+  description = "Ingress Load Balancer NSG ID"
+  value = oci_core_network_security_group.ingress_lb.id
+}
+
+output "ssh_lb_nsg_id" {
+  description = "SSH Load Balancer NSG ID"
+  value = oci_core_network_security_group.ssh_lb.id
+}

@@ -62,7 +62,8 @@ resource "oci_containerengine_node_pool" "system_node_pool" {
 
     # Network security groups
     nsg_ids = [
-      oci_core_network_security_group.nodes.id
+      oci_core_network_security_group.nodes.id,
+      oci_core_network_security_group.system.id,
     ]
   }
 
