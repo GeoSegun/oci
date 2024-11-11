@@ -33,6 +33,8 @@ resource "oci_core_nat_gateway" "nat_gateway" {
 
 # Service Gateway for private subnets
 data "oci_core_services" "all_oci_services" {
+  count          = var.service_gateway_enabled ? 1 : 0
+
   filter {
     name   = "name"
     values = ["All .* Services In Oracle Services Network"]
@@ -41,12 +43,14 @@ data "oci_core_services" "all_oci_services" {
 }
 
 resource "oci_core_service_gateway" "service_gateway" {
+  count          = var.service_gateway_enabled ? 1 : 0
+
   compartment_id = var.compartment_id
   vcn_id         = oci_core_vcn.vcn.id
   display_name   = "${local.vcn_name}-srvgw"
 
   services {
-    service_id = lookup(data.oci_core_services.all_oci_services.services[0], "id")
+    service_id = lookup(data.oci_core_services.all_oci_services[0].services[0], "id")
   }
 }
 
@@ -75,11 +79,15 @@ resource "oci_core_route_table" "private_route_table" {
     network_entity_id = oci_core_nat_gateway.nat_gateway.id
   }
 
-  route_rules {
-    destination       = lookup(data.oci_core_services.all_oci_services.services[0], "cidr_block")
-    destination_type  = "SERVICE_CIDR_BLOCK"
-    network_entity_id = oci_core_service_gateway.service_gateway.id
-    description       = "All Services in region to Service Gateway"
+  dynamic "route_rules" {
+    for_each = var.service_gateway_enabled ? [1] : []
+
+    content {
+      destination       = lookup(data.oci_core_services.all_oci_services.services[0], "cidr_block")
+      destination_type  = "SERVICE_CIDR_BLOCK"
+      network_entity_id = oci_core_service_gateway.service_gateway.id
+      description       = "All Services in region to Service Gateway"
+    }
   }
 }
 

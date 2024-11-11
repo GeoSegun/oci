@@ -36,3 +36,9 @@ variable "cluster_name" {
   type        = string
   default     = "my-cluster"
 }
+
+variable "service_gateway_enabled" {
+  description = "Create a service gateway for private access to OCI APIs"
+  type        = bool
+  default     = false
+}
