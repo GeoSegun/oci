@@ -35,10 +35,6 @@ variable "kubernetes_version" {
   default = "v1.29.1"
 }
 
-variable "node_shape" {
-  description = "The shape of the nodes in the node pool."
-}
-
 variable "availability_domain" {
   description = "The availability domain where the nodes will be created."
   nullable    = true

@@ -41,3 +41,8 @@ output "gpu_image_id" {
   description = "VM image ID for GPU nodes"
   value = local.gpu_image_id
 }
+
+# output "AD" {
+#   description = "availability domain"
+#   value       = data.oci_identity_availability_domains.ADs.availability_domains[0].name
+# }
