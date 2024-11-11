@@ -10,14 +10,14 @@ kubernetes_version   = "v1.29.1"  # or whichever version you prefer
 # cpu_image_id = "ocid1.image.oc1.iad.aaaaaaaalenaaht4hjtzeeiamhpllbvt4prf4srltfonidzh27jw4ykmn3qa"
 
 private_subnet_ids = [
-  "ocid1.subnet.oc1.iad.aaaaaaaaozqo34jvfwcduvokqmmx6gsaf3tpgvequcvht7ljthzxaqwiapoq",
-  "ocid1.subnet.oc1.iad.aaaaaaaa6zgarspt2mbq77fqcku3ll4cpto3cptjmorz5sk354urp3lsyttq",
+  "ocid1.subnet.oc1.iad.aaaaaaaadxmf6xmf4wuoscxkmzch6g6sigqe6li7n3p4bt6y7ded546dgtoa",
+  "ocid1.subnet.oc1.iad.aaaaaaaasc7brkw5mle3yxlcorvs2rwfyu2mhaa33mgjfi5gek3tc4fgqo3q",
 ]
 public_subnet_ids = [
-  "ocid1.subnet.oc1.iad.aaaaaaaa5hnrxjjtjipq4hmgn62cv75ehxv2sffu6kypgwpcj5f5altwh7ja",
-  "ocid1.subnet.oc1.iad.aaaaaaaabd5nqc6jthfejrfh4unswd372tz23a27e763nebn6gnbmgsynltq",
+  "ocid1.subnet.oc1.iad.aaaaaaaakubajgxbcndthumzavv6o5yklf5yz52zczehzcvdybwyrq47c24q",
+  "ocid1.subnet.oc1.iad.aaaaaaaamuent6sh5qe4qh3aziemottxjtkcu26injnou3o5qe6l26rlepeq",
 ]
-vcn_id = "ocid1.vcn.oc1.iad.amaaaaaatwha65qavp33z5teomcuw4as7d27qm54j2qm7dhczevppmaj7azq"
+vcn_id = "ocid1.vcn.oc1.iad.amaaaaaatwha65qazyedckih52ndm7hdidbz56rvo4n3x5lfkn4ai3xxpixq"
 
 k8s_api_public_access = true
 k8s_api_allowed_cidrs = ["0.0.0.0/0"]
