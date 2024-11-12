@@ -3,7 +3,7 @@ resource "oci_containerengine_cluster" "oke_cluster" {
   compartment_id      = var.compartment_id
   vcn_id              = var.vcn_id
   kubernetes_version  = var.kubernetes_version
-
+  type                = "ENHANCED_CLUSTER"
   endpoint_config {
     is_public_ip_enabled = var.k8s_api_public_access
     subnet_id            = local.control_plane_subnet_id
