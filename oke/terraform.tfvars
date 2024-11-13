@@ -21,4 +21,4 @@ vcn_id = "ocid1.vcn.oc1.iad.amaaaaaatwha65qazyedckih52ndm7hdidbz56rvo4n3x5lfkn4a
 
 k8s_api_public_access = true
 k8s_api_allowed_cidrs = ["0.0.0.0/0"]
-manage_saturn_iam_resources = false
+manage_saturn_iam_resources = true
