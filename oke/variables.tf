@@ -63,7 +63,7 @@ variable image_search_params {
   })
   default = {
     os         = "Oracle Linux"
-    os_version = "8.9"
+    os_version = "8.10"
     arch       = "x86_64"
     image_type = "oke"
   }
@@ -119,4 +119,10 @@ variable "manage_saturn_iam_resources" {
   description = "Manage IAM policy for Atlas workload identity permissions"
   type        = bool
   default     = true
+}
+
+variable "pods_cidr" {
+  description = "CIDR block for pod ip address. Must match calico configuration"
+  type        = string
+  default     = "192.168.0.0/16"
 }

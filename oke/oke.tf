@@ -23,6 +23,9 @@ resource "oci_containerengine_cluster" "oke_cluster" {
       is_pod_security_policy_enabled = false
     }
     service_lb_subnet_ids  = [local.control_plane_subnet_id]
+    kubernetes_network_config {
+      pods_cidr = var.pods_cidr
+    }
   }
 }
 
@@ -162,3 +165,5 @@ resource "oci_containerengine_node_pool" "large" {
 #     ignore_changes = [ node_config_details[0].size ]
 #   }
 # }
+
+
