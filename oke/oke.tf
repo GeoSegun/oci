@@ -85,6 +85,9 @@ resource "oci_containerengine_node_pool" "large" {
     key = "node.saturncloud.io/role"
     value = "large"
   }
+#   node_metadata = {
+#     "user_data" = base64encode(file("${path.module}/startup-script.sh"))
+#   }
   node_shape_config {
     memory_in_gbs = 16
     ocpus = 2
@@ -115,9 +118,9 @@ resource "oci_containerengine_node_pool" "large" {
     ]
   }
 
-  lifecycle {
-    ignore_changes = [ node_config_details[0].size ]
-  }
+#   lifecycle {
+#     ignore_changes = [ node_config_details[0].size ]
+#   }
 }
 
 
