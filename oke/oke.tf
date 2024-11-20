@@ -49,6 +49,19 @@ resource "oci_containerengine_node_pool" "system_node_pool" {
     image_id    = local.cpu_image_id
   }
 
+  node_metadata = {
+    "user_data" = base64encode(
+      templatefile(
+        "${path.module}/templates/cloud-init.sh",
+        {
+          kubelet_extra_args = "",
+          pre_userdata = "",
+          post_userdata = "",
+        }
+      )
+    )
+  }
+
   node_config_details {
     # Specify multiple placement configs for private subnets
     placement_configs {
@@ -85,9 +98,6 @@ resource "oci_containerengine_node_pool" "large" {
     key = "node.saturncloud.io/role"
     value = "large"
   }
-#   node_metadata = {
-#     "user_data" = base64encode(file("${path.module}/startup-script.sh"))
-#   }
   node_shape_config {
     memory_in_gbs = 16
     ocpus = 2
@@ -96,6 +106,19 @@ resource "oci_containerengine_node_pool" "large" {
   node_source_details {
     source_type = "IMAGE"
     image_id    = local.cpu_image_id
+  }
+
+  node_metadata = {
+    "user_data" = base64encode(
+      templatefile(
+        "${path.module}/templates/cloud-init.sh",
+        {
+          kubelet_extra_args = "",
+          pre_userdata = "",
+          post_userdata = "",
+        }
+      )
+    )
   }
 
   node_config_details {
@@ -118,9 +141,9 @@ resource "oci_containerengine_node_pool" "large" {
     ]
   }
 
-#   lifecycle {
-#     ignore_changes = [ node_config_details[0].size ]
-#   }
+  lifecycle {
+    ignore_changes = [ node_config_details[0].size ]
+  }
 }
 
 
@@ -142,6 +165,18 @@ resource "oci_containerengine_node_pool" "large" {
 #   node_source_details {
 #     source_type = "IMAGE"
 #     image_id    = local.gpu_image_id
+#   }
+#   node_metadata = {
+#     "user_data" = base64encode(
+#       templatefile(
+#         "${path.module}/templates/cloud-init.sh",
+#         {
+#           kubelet_extra_args = "",
+#           pre_userdata = "",
+#           post_userdata = "",
+#         }
+#       )
+#     )
 #   }
 #
 #   node_config_details {
@@ -168,5 +203,3 @@ resource "oci_containerengine_node_pool" "large" {
 #     ignore_changes = [ node_config_details[0].size ]
 #   }
 # }
-
-
