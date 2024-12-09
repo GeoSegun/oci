@@ -236,6 +236,7 @@ resource "oci_core_instance_configuration" "gpu" {
       }
       shape = "BM.GPU.A100-v2.8"
       source_details {
+        source_type = "image"
         image_id = local.gpu_image_id
       }
     }
@@ -247,14 +248,14 @@ resource "oci_core_cluster_network" "gpu" {
   display_name   = "bmgpua100"
   instance_pools {
     instance_configuration_id = oci_core_instance_configuration.gpu.id
-    size                      = 0
+    size                      = 1
   }
   placement_configuration {
     availability_domain = local.availability_domain
     primary_subnet_id = local.worker_subnet_id
   }
-  cluster_configuration {
-    hpc_island_id = "ocid1.hpcisland.oc1.iad.anuwcljspaly6rycatqkhoqol6nvqa4mlkdlc4tjflz2hk2agzma7fnxtb4q"
-    network_block_ids = ["ocid1.computenetworkblock.oc1.iad.anuwcljspaly6ryc6tgwqlgllnmxqv7qwnjgkmolftr7fpvlbfjaftcest3a"]
-  }
+  # cluster_configuration {
+  #   hpc_island_id = "ocid1.hpcisland.oc1.iad.anuwcljspaly6rycatqkhoqol6nvqa4mlkdlc4tjflz2hk2agzma7fnxtb4q"
+  #   network_block_ids = ["ocid1.computenetworkblock.oc1.iad.anuwcljspaly6ryc6tgwqlgllnmxqv7qwnjgkmolftr7fpvlbfjaftcest3a"]
+  # }
 }

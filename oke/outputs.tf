@@ -56,3 +56,4 @@ output "ssh_lb_nsg_id" {
   description = "SSH Load Balancer NSG ID"
   value = oci_core_network_security_group.ssh_lb.id
 }
+
