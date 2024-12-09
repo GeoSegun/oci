@@ -2,7 +2,7 @@ terraform {
   backend "s3" {
     bucket                      = "saturn-nvidia-oci"
     region                      = "us-ashburn-1"
-    key                         = "terraform/vcn/terraform.tfstate"
+    key                         = "terraform-bastion/vcn/terraform.tfstate"
     shared_credentials_files    = ["~/.oci/s3_compat_credentials"]
     profile                     = "default"
     skip_region_validation      = true
@@ -19,4 +19,5 @@ terraform {
 
 provider "oci" {
   region           = var.region
+  auth = "InstancePrincipal"
 }

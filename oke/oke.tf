@@ -147,59 +147,64 @@ resource "oci_containerengine_node_pool" "large" {
 }
 
 
-# resource "oci_containerengine_node_pool" "gpu" {
-#   name           = "bmgpua102_node_pool"
-#   compartment_id = var.compartment_id
-#   cluster_id     = oci_containerengine_cluster.oke_cluster.id
-#   node_shape     = "VM.GPU.A10.2"
-#   ssh_public_key = var.ssh_public_key
-#   initial_node_labels {
-#     key = "node.saturncloud.io/role"
-#     value = "bmgpua102"
-#   }
-#   initial_node_labels {
-#     key   = "nvidia.com/gpu"
-#     value = "present"
-#   }
-#   kubernetes_version  = var.kubernetes_version
-#   node_source_details {
-#     source_type = "IMAGE"
-#     image_id    = local.gpu_image_id
-#   }
-#   node_metadata = {
-#     "user_data" = base64encode(
-#       templatefile(
-#         "${path.module}/templates/cloud-init.sh",
-#         {
-#           kubelet_extra_args = "",
-#           pre_userdata = "",
-#           post_userdata = "",
-#         }
-#       )
-#     )
-#   }
-#
-#   node_config_details {
-#     # Specify multiple placement configs for private subnets
-#     placement_configs {
-#       availability_domain = local.availability_domain
-#       subnet_id           = local.worker_subnet_id
-#     }
-#
-#     node_pool_pod_network_option_details {
-#       cni_type = "FLANNEL_OVERLAY"
-#     }
-#
-#     # Size is required; specify the number of nodes
-#     size = 0
-#
-#     # Network security groups
-#     nsg_ids = [
-#       oci_core_network_security_group.nodes.id
-#     ]
-#   }
-#
-#   lifecycle {
-#     ignore_changes = [ node_config_details[0].size ]
-#   }
-# }
+resource "oci_containerengine_node_pool" "gpu" {
+  name           = "bmgpua100_node_pool"
+  compartment_id = var.compartment_id
+  cluster_id     = oci_containerengine_cluster.oke_cluster.id
+  node_shape     = "BM.GPU.A100-v2.8"
+  ssh_public_key = var.ssh_public_key
+  initial_node_labels {
+    key = "node.saturncloud.io/role"
+    value = "bmgpua100"
+  }
+  node_shape_config {
+    memory_in_gbs = 2048
+    ocpus = 128
+  }
+  initial_node_labels {
+    key   = "nvidia.com/gpu"
+    value = "present"
+  }
+  kubernetes_version  = var.kubernetes_version
+  node_source_details {
+    source_type = "IMAGE"
+    image_id    = local.gpu_image_id
+  }
+  node_metadata = {
+    "user_data" = base64encode(
+      templatefile(
+        "${path.module}/templates/cloud-init.sh",
+        {
+          kubelet_extra_args = "",
+          pre_userdata = "",
+          post_userdata = "",
+        }
+      )
+    )
+  }
+
+  node_config_details {
+    # Specify multiple placement configs for private subnets
+    placement_configs {
+      availability_domain = local.availability_domain
+      subnet_id           = local.worker_subnet_id
+      capacity_reservation_id = "ocid1.capacityreservation.oc1.iad.anuwcljsd5i4peichdxomw3i3g7kmmoj5c336docziz3nich5irf5a44mjmq"
+    }
+
+    node_pool_pod_network_option_details {
+      cni_type = "FLANNEL_OVERLAY"
+    }
+
+    # Size is required; specify the number of nodes
+    size = 0
+
+    # Network security groups
+    nsg_ids = [
+      oci_core_network_security_group.nodes.id
+    ]
+  }
+
+  lifecycle {
+    ignore_changes = [ node_config_details[0].size ]
+  }
+}

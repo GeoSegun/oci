@@ -1,25 +1,24 @@
-tenancy_ocid = "ocid1.tenancy.oc1..aaaaaaaa5u2ejeyktfoyrq5guecsx2uvinwhyd6t4qfr47acfxbcjwivcvha"
+tenancy_ocid = "ocid1.tenancy.oc1..aaaaaaaaflkia2f6rcsodpmy2g6tyd2r34nswsmrgau2sd7us3mc23ghlj3a"
 region = "us-ashburn-1"
-compartment_id = "ocid1.compartment.oc1..aaaaaaaao23h56uk5wko6dod2vvtbbt7zwhzs45hhd6cfltl6anmkvhdivqa"
+compartment_id = "ocid1.compartment.oc1..aaaaaaaasrzioebowrqcxhj7fpuevyfl5ombchaswcpfuumovuo3k6thipna"
 cluster_name = "saturn-cluster-nvidia-oci"
 saturn_bucket_name = "saturn-nvidia-oci"
-availability_domain = "ZuLf:US-ASHBURN-AD-1"
+availability_domain = "rWUM:US-ASHBURN-AD-1"
 
 kubernetes_version   = "v1.29.1"  # or whichever version you prefer
 
 # cpu_image_id = "ocid1.image.oc1.iad.aaaaaaaalenaaht4hjtzeeiamhpllbvt4prf4srltfonidzh27jw4ykmn3qa"
-
 private_subnet_ids = [
-  "ocid1.subnet.oc1.iad.aaaaaaaadxmf6xmf4wuoscxkmzch6g6sigqe6li7n3p4bt6y7ded546dgtoa",
-  "ocid1.subnet.oc1.iad.aaaaaaaasc7brkw5mle3yxlcorvs2rwfyu2mhaa33mgjfi5gek3tc4fgqo3q",
+  "ocid1.subnet.oc1.iad.aaaaaaaayh4lbtk6vmeww62yr4ov2l2aiz3xayftfhtcmnur3kwzkrwdyzla",
+  "ocid1.subnet.oc1.iad.aaaaaaaaln7pepmyeuw27gh2qg66y73luk5tetgleo2pqmhctbqmhco7d7da",
 ]
 public_subnet_ids = [
-  "ocid1.subnet.oc1.iad.aaaaaaaakubajgxbcndthumzavv6o5yklf5yz52zczehzcvdybwyrq47c24q",
-  "ocid1.subnet.oc1.iad.aaaaaaaamuent6sh5qe4qh3aziemottxjtkcu26injnou3o5qe6l26rlepeq",
+  "ocid1.subnet.oc1.iad.aaaaaaaa7ogmptvc2u5jjzyiozxhd6223u7gs2abjanmix3vqd2ydnpx537a",
+  "ocid1.subnet.oc1.iad.aaaaaaaa53vupjp7n6ji5jmuneedu3m2gl3f7etxbxjsssr3y35k7hr5rjaq",
 ]
-vcn_id = "ocid1.vcn.oc1.iad.amaaaaaatwha65qazyedckih52ndm7hdidbz56rvo4n3x5lfkn4ai3xxpixq"
+vcn_id = "ocid1.vcn.oc1.iad.amaaaaaad5i4peiar7ifc7rw7xhvxww7ctcdka2trv6tq455ssckq2sextpa"
 
 k8s_api_public_access = true
 k8s_api_allowed_cidrs = ["0.0.0.0/0"]
-manage_saturn_iam_resources = true
+manage_saturn_iam_resources = false
 pods_cidr = "192.168.0.0/16"
