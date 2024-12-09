@@ -218,25 +218,40 @@ resource "oci_containerengine_node_pool" "gpu" {
 }
 
 resource "oci_core_instance_configuration" "gpu" {
-    compartment_id = var.compartment_id
-    display_name = "bmgpua100"
-    instance_details {
-      instance_type = "compute"
-      launch_details {
-        availability_domain = local.availability_domain
-        compartment_id = var.compartment_id
-        capacity_reservation_id = "ocid1.capacityreservation.oc1.iad.anuwcljsd5i4peichdxomw3i3g7kmmoj5c336docziz3nich5irf5a44mjmq"
-        create_vnic_details {
-          assign_public_ip = false
-          subnet_id = local.worker_subnet_id
-        }
-        metadata = {
-          apiserver_host = oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint
-          cluster_ca_cert = oci_containerengine_cluster.oke_cluster
-          oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
-        }
-        shape = "BM.GPU.A100-v2.8"
+  compartment_id = var.compartment_id
+  display_name   = "bmgpua100"
+  instance_details {
+    instance_type = "compute"
+    launch_details {
+      availability_domain     = local.availability_domain
+      compartment_id          = var.compartment_id
+      capacity_reservation_id = "ocid1.capacityreservation.oc1.iad.anuwcljsd5i4peichdxomw3i3g7kmmoj5c336docziz3nich5irf5a44mjmq"
+      create_vnic_details {
+        assign_public_ip = false
+        subnet_id        = local.worker_subnet_id
       }
+      metadata = {
+        apiserver_host = oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint
+        oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
+      }
+      shape = "BM.GPU.A100-v2.8"
     }
+  }
+}
 
+resource "oci_core_cluster_network" "gpu" {
+  compartment_id = var.compartment_id
+  display_name   = "bmgpua100"
+  instance_pools {
+    instance_configuration_id = oci_core_instance_configuration.gpu.id
+    size                      = 0
+  }
+  placement_configuration {
+    availability_domain = local.availability_domain
+    primary_subnet_id = local.worker_subnet_id
+  }
+  cluster_configuration {
+    hpc_island_id = "ocid1.hpcisland.oc1.iad.anuwcljspaly6rycatqkhoqol6nvqa4mlkdlc4tjflz2hk2agzma7fnxtb4q"
+    network_block_ids = ["ocid1.computenetworkblock.oc1.iad.anuwcljspaly6ryc6tgwqlgllnmxqv7qwnjgkmolftr7fpvlbfjaftcest3a"]
+  }
 }
