@@ -235,6 +235,8 @@ resource "oci_core_instance_configuration" "gpu" {
         apiserver_host = oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint
         cluster_ca_cert = local.kubeconfig_ca_cert
         oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
+        oke-kubeproxy-proxy-mode = "iptables"
+        oke-tenancy-id           = var.tenancy_ocid
         user_data = base64encode(
           templatefile(
             "${path.module}/templates/cloud-init.sh",
