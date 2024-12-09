@@ -253,6 +253,19 @@ resource "oci_core_instance_configuration" "gpu" {
       }
     }
   }
+  lifecycle {
+    # TODO Instance Configuration replacement without delete when supported:
+    # https://github.com/hashicorp/terraform/issues/15485
+    create_before_destroy = true
+    ignore_changes = [
+      defined_tags, freeform_tags, display_name,
+      instance_details[0].launch_details[0].defined_tags,
+      instance_details[0].launch_details[0].freeform_tags,
+      instance_details[0].launch_details[0].create_vnic_details[0].defined_tags,
+      instance_details[0].launch_details[0].create_vnic_details[0].freeform_tags,
+      instance_details[0].secondary_vnics,
+    ]
+  }  
 }
 
 resource "oci_core_cluster_network" "gpu" {
@@ -260,14 +273,10 @@ resource "oci_core_cluster_network" "gpu" {
   display_name   = "bmgpua100"
   instance_pools {
     instance_configuration_id = oci_core_instance_configuration.gpu.id
-    size                      = 1
+    size                      = 0
   }
   placement_configuration {
     availability_domain = local.availability_domain
     primary_subnet_id = local.worker_subnet_id
   }
-  # cluster_configuration {
-  #   hpc_island_id = "ocid1.hpcisland.oc1.iad.anuwcljspaly6rycatqkhoqol6nvqa4mlkdlc4tjflz2hk2agzma7fnxtb4q"
-  #   network_block_ids = ["ocid1.computenetworkblock.oc1.iad.anuwcljspaly6ryc6tgwqlgllnmxqv7qwnjgkmolftr7fpvlbfjaftcest3a"]
-  # }
 }
