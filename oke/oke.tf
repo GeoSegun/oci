@@ -235,6 +235,9 @@ resource "oci_core_instance_configuration" "gpu" {
         oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
       }
       shape = "BM.GPU.A100-v2.8"
+      source_details {
+        image_id = local.gpu_image_id
+      }
     }
   }
 }
