@@ -229,10 +229,22 @@ resource "oci_core_instance_configuration" "gpu" {
       create_vnic_details {
         assign_public_ip = false
         subnet_id        = local.worker_subnet_id
+        nsg_ids = [oci_core_network_security_group.nodes.id]
       }
       metadata = {
         apiserver_host = oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint
+        cluster_ca_cert = local.kubeconfig_ca_cert
         oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
+        user_data = base64encode(
+          templatefile(
+            "${path.module}/templates/cloud-init.sh",
+            {
+              kubelet_extra_args = "",
+              pre_userdata = "",
+              post_userdata = "",
+            }
+          )
+        )
       }
       shape = "BM.GPU.A100-v2.8"
       source_details {
