@@ -219,7 +219,7 @@ resource "oci_containerengine_node_pool" "gpu" {
 
 resource "oci_core_instance_configuration" "gpu" {
   compartment_id = var.compartment_id
-  display_name   = "bmgpua100"
+  display_name   = "bm-gpu-a100"
   instance_details {
     instance_type = "compute"
     launch_details {
@@ -235,9 +235,12 @@ resource "oci_core_instance_configuration" "gpu" {
         apiserver_host = oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint
         cluster_ca_cert = local.kubeconfig_ca_cert
         oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
+        oke-kubeproxy-proxy-mode = "iptables"
+        oke-tenancy-id           = var.tenancy_ocid
+	ssh_authorized_keys      = var.ssh_public_key
         user_data = base64encode(
           templatefile(
-            "${path.module}/templates/cloud-init.sh",
+            "${path.module}/templates/cloud-init-hpc.sh",
             {
               kubelet_extra_args = "",
               pre_userdata = "",
@@ -270,7 +273,7 @@ resource "oci_core_instance_configuration" "gpu" {
 
 resource "oci_core_cluster_network" "gpu" {
   compartment_id = var.compartment_id
-  display_name   = "bmgpua100"
+  display_name   = "bm-gpu-a100"
   instance_pools {
     instance_configuration_id = oci_core_instance_configuration.gpu.id
     size                      = 0
