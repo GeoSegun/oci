@@ -4,7 +4,7 @@
 APISERVER_ENDPOINT=$(curl -sH "Authorization: Bearer Oracle" -L http://169.254.169.254/opc/v2/instance/ | jq -r '.metadata."apiserver_host" | select(. != null)')
 KUBELET_CA_CERT=$(curl -sH "Authorization: Bearer Oracle" -L http://169.254.169.254/opc/v2/instance/ | jq -r '.metadata."cluster_ca_cert" | select(. != null)')
 NODE_LABELS=$(curl -sH "Authorization: Bearer Oracle" -L http://169.254.169.254/opc/v2/instance/ | jq -r '.metadata."oke-initial-node-labels" | select(. != null)')
-KUBELET_EXTRA_ARGS="--node-labels={$NODE_LABELS}"
+KUBELET_EXTRA_ARGS="--node-labels=$NODE_LABELS"
 bash /etc/oke/oke-install.sh \
   --apiserver-endpoint $APISERVER_ENDPOINT \
   --kubelet-ca-cert $KUBELET_CA_CERT \
