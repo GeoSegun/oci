@@ -232,12 +232,13 @@ resource "oci_core_instance_configuration" "gpu" {
         nsg_ids = [oci_core_network_security_group.nodes.id]
       }
       metadata = {
-        apiserver_host = oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint
+        apiserver_host = split(":", oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint)[0]
         cluster_ca_cert = local.kubeconfig_ca_cert
         oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
         oke-kubeproxy-proxy-mode = "iptables"
         oke-tenancy-id           = var.tenancy_ocid
 	ssh_authorized_keys      = var.ssh_public_key
+	oke-initial-node-labels  = "node.saturncloud.io/role=bmgpua100"
         user_data = base64encode(
           templatefile(
             "${path.module}/templates/cloud-init-hpc.sh",
@@ -283,3 +284,4 @@ resource "oci_core_cluster_network" "gpu" {
     primary_subnet_id = local.worker_subnet_id
   }
 }
+

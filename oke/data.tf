@@ -73,7 +73,7 @@ locals {
   gpu_image_id = var.gpu_image_id != null ? var.gpu_image_id : local.gpu_image_ids[0]
 
   cluster-context = try(format("context-%s", substr(oci_containerengine_cluster.oke_cluster.id, -11, -1)), "")
-  kubeconfig_private          = try(yamldecode(replace(lookup(one(data.oci_containerengine_cluster_kube_config.private), "content", ""), local.cluster-context, var.cluster_name)), tomap({}))
+  kubeconfig_private          = try(yamldecode(replace(lookup(data.oci_containerengine_cluster_kube_config.private, "content", ""), local.cluster-context, var.cluster_name)), tomap({}))
   kubeconfig_clusters = try(lookup(local.kubeconfig_private, "clusters", []), [])
   kubeconfig_ca_cert = try(lookup(lookup(local.kubeconfig_clusters[0], "cluster", {}), "certificate-authority-data", ""), "none")
 }

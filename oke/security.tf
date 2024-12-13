@@ -218,3 +218,56 @@ resource "oci_core_network_security_group_security_rule" "ssh_lb_port_22" {
         }
     }
 }
+
+
+resource "oci_core_network_security_group" "bastion_nsg" {
+  compartment_id = var.compartment_id
+  vcn_id         = var.vcn_id
+  display_name   = "bastion_nsg"
+}
+
+
+resource "oci_core_network_security_group_security_rule" "bastion_ssh" {
+  network_security_group_id = oci_core_network_security_group.bastion_nsg.id
+  direction                 = "INGRESS"
+  protocol                 = "6" # TCP
+
+  tcp_options {
+    destination_port_range {
+      min = 22
+      max = 22
+    }
+  }
+  source = "0.0.0.0/0"  # Or your specific IP range
+}
+
+resource "oci_core_instance" "bastion" {
+  availability_domain = local.availability_domain
+  compartment_id = var.compartment_id
+  shape = "VM.Standard3.Flex"
+  create_vnic_details {
+    assign_public_ip = true
+    subnet_id = "ocid1.subnet.oc1.iad.aaaaaaaa7ogmptvc2u5jjzyiozxhd6223u7gs2abjanmix3vqd2ydnpx537a"
+    nsg_ids = [oci_core_network_security_group.bastion_nsg.id]
+  }
+  shape_config {
+    memory_in_gbs = 16
+    ocpus = 2
+  }
+  source_details {
+    source_type = "image"
+    source_id = local.cpu_image_id
+  }
+  metadata = {
+    ssh_authorized_keys      = var.ssh_public_key
+  }
+}
+
+resource "oci_core_network_security_group_security_rule" "bastion_to_nodes" {
+  network_security_group_id = oci_core_network_security_group.nodes.id
+  direction                 = "INGRESS"
+  protocol                 = "all"  # Allows all protocols
+
+  source_type = "NETWORK_SECURITY_GROUP"
+  source      = oci_core_network_security_group.bastion_nsg.id
+}
