@@ -271,3 +271,41 @@ resource "oci_core_network_security_group_security_rule" "bastion_to_nodes" {
   source_type = "NETWORK_SECURITY_GROUP"
   source      = oci_core_network_security_group.bastion_nsg.id
 }
+
+
+
+# resource "oci_core_instance" "bastion2" {
+#   availability_domain = local.availability_domain
+#   compartment_id      = var.compartment_id
+#   shape              = "BM.GPU.A100-v2.8"
+  
+#   create_vnic_details {
+#     assign_public_ip = true
+#     subnet_id        = "ocid1.subnet.oc1.iad.aaaaaaaa7ogmptvc2u5jjzyiozxhd6223u7gs2abjanmix3vqd2ydnpx537a"
+#     nsg_ids          = [oci_core_network_security_group.bastion_nsg.id]
+#   }
+
+#   source_details {
+#     source_type = "image"
+#     source_id   = local.gpu_image_id
+#   }
+  
+#   metadata = {
+#     ssh_authorized_keys = var.ssh_public_key
+#   }
+# }
+
+
+resource "oci_core_volume" "bastion_volume" {
+  availability_domain = local.availability_domain
+  compartment_id      = var.compartment_id
+  display_name        = "bastion-volume"
+  size_in_gbs        = 50
+}
+
+# Volume attachment
+# resource "oci_core_volume_attachment" "bastion_volume_attachment" {
+#   attachment_type = "paravirtualized"
+#   instance_id     = oci_core_instance.bastion.id
+#   volume_id       = oci_core_volume.bastion_volume.id
+# }

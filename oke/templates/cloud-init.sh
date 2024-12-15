@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# Adjust boot volume size        
+sudo dd iflag=direct if=/dev/oracleoci/oraclevda of=/dev/null count=1
+echo "1" | sudo tee /sys/class/block/`readlink /dev/oracleoci/oraclevda | cut -d'/' -f 2`/device/rescan
+sudo /usr/libexec/oci-growfs -y
+
+
 # Configure NetworkManager to ignore calico interfaces
 mkdir -p /etc/NetworkManager/conf.d
 cat > /etc/NetworkManager/conf.d/calico.conf << EOF

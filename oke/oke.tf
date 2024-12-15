@@ -55,6 +55,7 @@ resource "oci_containerengine_node_pool" "system_node_pool" {
   node_source_details {
     source_type = "IMAGE"
     image_id    = local.cpu_image_id
+    boot_volume_size_in_gbs = 100
   }
 
   node_metadata = {
@@ -114,6 +115,7 @@ resource "oci_containerengine_node_pool" "large" {
   node_source_details {
     source_type = "IMAGE"
     image_id    = local.cpu_image_id
+    boot_volume_size_in_gbs = 100
   }
 
   node_metadata = {
@@ -196,7 +198,7 @@ resource "oci_containerengine_node_pool" "gpu" {
     placement_configs {
       availability_domain = local.availability_domain
       subnet_id           = local.worker_subnet_id
-      capacity_reservation_id = "ocid1.capacityreservation.oc1.iad.anuwcljsd5i4peichdxomw3i3g7kmmoj5c336docziz3nich5irf5a44mjmq"
+      capacity_reservation_id = null
     }
 
     node_pool_pod_network_option_details {
@@ -254,6 +256,7 @@ resource "oci_core_instance_configuration" "gpu" {
       source_details {
         source_type = "image"
         image_id = local.gpu_image_id
+	boot_volume_size_in_gbs = "300"
       }
     }
   }
@@ -277,7 +280,7 @@ resource "oci_core_cluster_network" "gpu" {
   display_name   = "bm-gpu-a100"
   instance_pools {
     instance_configuration_id = oci_core_instance_configuration.gpu.id
-    size                      = 0
+    size                      = 1
   }
   placement_configuration {
     availability_domain = local.availability_domain
