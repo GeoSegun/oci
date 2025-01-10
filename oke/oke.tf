@@ -280,11 +280,169 @@ resource "oci_core_cluster_network" "gpu" {
   display_name   = "bm-gpu-a100"
   instance_pools {
     instance_configuration_id = oci_core_instance_configuration.gpu.id
-    size                      = 1
+    size                      = 33
   }
   placement_configuration {
     availability_domain = local.availability_domain
     primary_subnet_id = local.worker_subnet_id
   }
+  lifecycle {
+    create_before_destroy=true
+    ignore_changes=[
+      instance_pools[0].size
+    ]
+  }
 }
+
+resource "oci_core_instance_configuration" "gpu2" {
+  compartment_id = var.compartment_id
+  display_name   = "bm-gpu-a100-1"
+  instance_details {
+    instance_type = "compute"
+    launch_details {
+      availability_domain     = "rWUM:US-ASHBURN-AD-3"
+      compartment_id          = var.compartment_id
+      capacity_reservation_id = "ocid1.capacityreservation.oc1.iad.anuwcljtd5i4peicn6z5om2wyjbdrwpivrdjbjlayibok54zcjwxeya6di6q"
+      create_vnic_details {
+        assign_public_ip = false
+        subnet_id        = local.worker_subnet_id
+        nsg_ids = [oci_core_network_security_group.nodes.id]
+      }
+      metadata = {
+        apiserver_host = split(":", oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint)[0]
+        cluster_ca_cert = local.kubeconfig_ca_cert
+        oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
+        oke-kubeproxy-proxy-mode = "iptables"
+        oke-tenancy-id           = var.tenancy_ocid
+	ssh_authorized_keys      = var.ssh_public_key
+	oke-initial-node-labels  = "node.saturncloud.io/role=bmgpua100"
+        user_data = base64encode(
+          templatefile(
+            "${path.module}/templates/cloud-init-hpc.sh",
+            {
+              kubelet_extra_args = "",
+              pre_userdata = "",
+              post_userdata = "",
+            }
+          )
+        )
+      }
+      shape = "BM.GPU.A100-v2.8"
+      source_details {
+        source_type = "image"
+        image_id = local.gpu_image_id
+	boot_volume_size_in_gbs = "300"
+      }
+    }
+  }
+  lifecycle {
+    # TODO Instance Configuration replacement without delete when supported:
+    # https://github.com/hashicorp/terraform/issues/15485
+    create_before_destroy = true
+    ignore_changes = [
+      defined_tags, freeform_tags, display_name,
+      instance_details[0].launch_details[0].defined_tags,
+      instance_details[0].launch_details[0].freeform_tags,
+      instance_details[0].launch_details[0].create_vnic_details[0].defined_tags,
+      instance_details[0].launch_details[0].create_vnic_details[0].freeform_tags,
+      instance_details[0].secondary_vnics,
+    ]
+  }  
+}
+
+resource "oci_core_cluster_network" "gpu2" {
+  compartment_id = var.compartment_id
+  display_name   = "bm-gpu-a100-1"
+  instance_pools {
+    instance_configuration_id = oci_core_instance_configuration.gpu2.id
+    size                      = 16
+  }
+  placement_configuration {
+    availability_domain = "rWUM:US-ASHBURN-AD-3"
+    primary_subnet_id = local.worker_subnet_id
+  }
+  lifecycle {
+    create_before_destroy=true
+    ignore_changes=[
+      instance_pools[0].size
+    ]
+  }
+}
+
+resource "oci_core_instance_configuration" "gpu3" {
+  compartment_id = var.compartment_id
+  display_name   = "bm-gpu-a100-3"
+  instance_details {
+    instance_type = "compute"
+    launch_details {
+      availability_domain     = "rWUM:US-ASHBURN-AD-3"
+      compartment_id          = var.compartment_id
+      capacity_reservation_id = "ocid1.capacityreservation.oc1.iad.anuwcljtd5i4peicqwcqiqqi32tpo4v2ih2hzvghqgtmwcbnxcc4soummpla"
+      create_vnic_details {
+        assign_public_ip = false
+        subnet_id        = local.worker_subnet_id
+        nsg_ids = [oci_core_network_security_group.nodes.id]
+      }
+      metadata = {
+        apiserver_host = split(":", oci_containerengine_cluster.oke_cluster.endpoints[0].private_endpoint)[0]
+        cluster_ca_cert = local.kubeconfig_ca_cert
+        oke-k8sversion = oci_containerengine_cluster.oke_cluster.kubernetes_version
+        oke-kubeproxy-proxy-mode = "iptables"
+        oke-tenancy-id           = var.tenancy_ocid
+	ssh_authorized_keys      = var.ssh_public_key
+	oke-initial-node-labels  = "node.saturncloud.io/role=bmgpua100"
+        user_data = base64encode(
+          templatefile(
+            "${path.module}/templates/cloud-init-hpc.sh",
+            {
+              kubelet_extra_args = "",
+              pre_userdata = "",
+              post_userdata = "",
+            }
+          )
+        )
+      }
+      shape = "BM.GPU.A100-v2.8"
+      source_details {
+        source_type = "image"
+        image_id = local.gpu_image_id
+	boot_volume_size_in_gbs = "300"
+      }
+    }
+  }
+  lifecycle {
+    # TODO Instance Configuration replacement without delete when supported:
+    # https://github.com/hashicorp/terraform/issues/15485
+    create_before_destroy = true
+    ignore_changes = [
+      defined_tags, freeform_tags, display_name,
+      instance_details[0].launch_details[0].defined_tags,
+      instance_details[0].launch_details[0].freeform_tags,
+      instance_details[0].launch_details[0].create_vnic_details[0].defined_tags,
+      instance_details[0].launch_details[0].create_vnic_details[0].freeform_tags,
+      instance_details[0].secondary_vnics,
+    ]
+  }  
+}
+
+resource "oci_core_cluster_network" "gpu3" {
+  compartment_id = var.compartment_id
+  display_name   = "bm-gpu-a100-3"
+  instance_pools {
+    instance_configuration_id = oci_core_instance_configuration.gpu3.id
+    size                      = 12
+  }
+  placement_configuration {
+    availability_domain = "rWUM:US-ASHBURN-AD-3"
+    primary_subnet_id = local.worker_subnet_id
+  }
+  lifecycle {
+    create_before_destroy=true
+    ignore_changes=[
+      instance_pools[0].size
+    ]
+  }
+}
+
+
 
