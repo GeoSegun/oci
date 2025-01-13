@@ -1,39 +1,60 @@
+terraform {
+  required_providers {
+    oci = {
+      source  = "oracle/oci"
+      version = "5.46.0"
+    }
+  }
+  backend "s3" {
+    bucket                      = "saturn-nvidia-oci"
+    region                      = "us-ashburn-1"
+    key                         = "terraform-bastion/fss/terraform.tfstate"
+    shared_credentials_files    = ["~/.oci/s3_compat_credentials"]
+    profile                     = "default"
+    skip_region_validation      = true
+    skip_credentials_validation = true
+    skip_requesting_account_id  = true
+    use_path_style              = true
+    skip_s3_checksum            = true
+    skip_metadata_api_check     = true
+    endpoints = {
+      s3 = "https://idz7fcfuaph9.compat.objectstorage.us-ashburn-1.oraclecloud.com"
+    }
+  }
+}
+
 provider "oci" {
   region           = var.region
+  auth = "InstancePrincipal"
 }
 
 data "oci_identity_availability_domains" "ads" {
   compartment_id = var.tenancy_ocid
 }
 
-resource "oci_core_security_list" "saturn_nfs_fss" {
-  count = var.manage_fss ? 1 : 0
+# 1. Create an NSG for FSS
+resource "oci_core_network_security_group" "fss_nsg" {
   compartment_id = var.compartment_id
   vcn_id         = var.vcn_id
-  display_name   = "saturn-nfs-fss-security-list"
-
-  ingress_security_rules {
-    protocol = "6" # TCP
-    source   = var.vcn_cidr
-    tcp_options {
-      min = 2049
-      max = 2049
-    }
-    description = "Allow NFS traffic (port 2049)"
-  }
-
-  egress_security_rules {
-    protocol = "all"
-    destination = "0.0.0.0/0"
-  }
-
-  freeform_tags = merge(
-    var.tags,
-    {
-      app = "saturn"
-    }
-  )
+  display_name   = "fss_nsg"
 }
+
+# 2. Create a security rule in the NSG to allow NFS traffic (TCP 2049)
+resource "oci_core_network_security_group_security_rule" "fss_nsg_ingress_rule" {
+  network_security_group_id = oci_core_network_security_group.fss_nsg.id
+  direction                 = "INGRESS"
+  protocol                  = "6"    # TCP
+  description               = "Allow inbound NFS (TCP 2049) from specified CIDR"
+
+  source      = "10.0.0.0/24"   # Replace with your client subnet or IP
+  source_type = "CIDR_BLOCK"
+
+  tcp_options {
+    min = 2049
+    max = 2049
+  }
+}
+
 
 resource "oci_file_storage_file_system" "saturn_nfs_fss" {
   count = var.manage_fss ? 1 : 0
@@ -54,6 +75,9 @@ resource "oci_file_storage_mount_target" "standard_mount_target" {
   freeform_tags = {
     app = "saturn"
   }
+  nsg_ids = [
+    oci_core_network_security_group.fss_nsg.id
+  ]
 }
 
 resource "oci_file_storage_export" "saturn_nfs_fss_export" {
