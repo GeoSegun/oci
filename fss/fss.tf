@@ -50,8 +50,10 @@ resource "oci_core_network_security_group_security_rule" "fss_nsg_ingress_rule" 
   source_type = "CIDR_BLOCK"
 
   tcp_options {
-    min = 2049
-    max = 2049
+    destination_port_range {
+      min = 2049
+      max = 2049
+    }
   }
 }
 
