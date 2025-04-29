@@ -46,13 +46,13 @@ resource "oci_core_network_security_group_security_rule" "fss_nsg_ingress_rule" 
   protocol                  = "6"    # TCP
   description               = "Allow inbound NFS (TCP 2049) from specified CIDR"
 
-  source      = "10.0.0.0/24"   # Replace with your client subnet or IP
-  source_type = "CIDR_BLOCK"
+  source      = "ocid1.networksecuritygroup.oc1.iad.aaaaaaaaw626cbql4ddwxk5yxpsgh3vcwiipzgmuk3sk3zlrksog7deqgl6a"
+  source_type = "NETWORK_SECURITY_GROUP"
 
   tcp_options {
     destination_port_range {
-      min = 2049
-      max = 2049
+      min = 111
+      max = 2055
     }
   }
 }

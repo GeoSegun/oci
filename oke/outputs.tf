@@ -57,3 +57,7 @@ output "ssh_lb_nsg_id" {
   value = oci_core_network_security_group.ssh_lb.id
 }
 
+output "worker_nodes_nsg_id" {
+  description = "NSG id of worker nodes"
+  value = oci_core_network_security_group.nodes.id
+}

@@ -97,6 +97,7 @@ resource "oci_containerengine_node_pool" "system_node_pool" {
   }
 }
 
+
 resource "oci_containerengine_node_pool" "large" {
   name           = "large_node_pool"
   compartment_id = var.compartment_id
@@ -135,6 +136,66 @@ resource "oci_containerengine_node_pool" "large" {
     # Specify multiple placement configs for private subnets
     placement_configs {
       availability_domain = local.availability_domain
+      subnet_id           = local.worker_subnet_id
+    }
+
+    node_pool_pod_network_option_details {
+      cni_type = "FLANNEL_OVERLAY"
+    }
+
+    # Size is required; specify the number of nodes
+    size = 0
+
+    # Network security groups
+    nsg_ids = [
+      oci_core_network_security_group.nodes.id
+    ]
+  }
+
+  lifecycle {
+    ignore_changes = [ node_config_details[0].size ]
+  }
+}
+
+
+resource "oci_containerengine_node_pool" "large2" {
+  name           = "large_node_pool2"
+  compartment_id = var.compartment_id
+  cluster_id     = oci_containerengine_cluster.oke_cluster.id
+  node_shape     = "VM.Standard3.Flex"
+  ssh_public_key = var.ssh_public_key
+  initial_node_labels {
+    key = "node.saturncloud.io/role"
+    value = "large"
+  }
+  node_shape_config {
+    memory_in_gbs = 16
+    ocpus = 2
+  }
+  kubernetes_version  = var.kubernetes_version
+  node_source_details {
+    source_type = "IMAGE"
+    image_id    = local.cpu_image_id
+    boot_volume_size_in_gbs = 100
+  }
+
+  node_metadata = {
+    "user_data" = base64encode(
+      templatefile(
+        "${path.module}/templates/cloud-init.sh",
+        {
+          kubelet_extra_args = "",
+          pre_userdata = "",
+          post_userdata = "",
+        }
+      )
+    )
+  }
+
+  node_config_details {
+    # Specify multiple placement configs for private subnets
+    placement_configs {
+      availability_domain = "rWUM:US-ASHBURN-AD-3"
       subnet_id           = local.worker_subnet_id
     }
 

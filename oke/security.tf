@@ -238,7 +238,9 @@ resource "oci_core_network_security_group_security_rule" "bastion_ssh" {
       max = 22
     }
   }
-  source = "0.0.0.0/0"  # Or your specific IP range
+  # source = "0.0.0.0/0"  # Or your specific IP range
+  # source = "216.228.127.128/30"
+  source = "3.139.188.227/32"
 }
 
 resource "oci_core_instance" "bastion" {

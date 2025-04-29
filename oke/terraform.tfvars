@@ -7,7 +7,8 @@ availability_domain = "rWUM:US-ASHBURN-AD-1"
 
 kubernetes_version   = "v1.29.1"  # or whichever version you prefer
 
-# cpu_image_id = "ocid1.image.oc1.iad.aaaaaaaalenaaht4hjtzeeiamhpllbvt4prf4srltfonidzh27jw4ykmn3qa"
+cpu_image_id = "ocid1.image.oc1.iad.aaaaaaaaxucgrckf2cxjnnugpt6u5lmhtdya2nrvyaisd7dh3mczf5lunluq"
+gpu_image_id = "ocid1.image.oc1.iad.aaaaaaaan6d2heqr4zbkuqfroqvphr2thrhzyielafhj5grvsysufcmsjsnq"
 private_subnet_ids = [
   "ocid1.subnet.oc1.iad.aaaaaaaayh4lbtk6vmeww62yr4ov2l2aiz3xayftfhtcmnur3kwzkrwdyzla",
   "ocid1.subnet.oc1.iad.aaaaaaaaln7pepmyeuw27gh2qg66y73luk5tetgleo2pqmhctbqmhco7d7da",
