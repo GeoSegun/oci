@@ -99,3 +99,18 @@ resource "oci_file_storage_export" "saturn_nfs_fss_export" {
     oci_file_storage_mount_target.standard_mount_target
   ]
 }
+
+
+resource "oci_file_storage_mount_target" "standard_mount_target2" {
+  count = var.manage_fss ? 1 : 0
+  availability_domain = data.oci_identity_availability_domains.ads.availability_domains[0].name
+  compartment_id      = var.compartment_id
+  subnet_id           = length(var.worker_subnet_ids) > 0 ? var.worker_subnet_ids[0] : null
+  display_name        = "saturn-nfs-standard-mount-target"
+  freeform_tags = {
+    app = "saturn"
+  }
+  nsg_ids = [
+    oci_core_network_security_group.fss_nsg.id
+  ]
+}

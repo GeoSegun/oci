@@ -24,3 +24,4 @@ k8s_api_allowed_cidrs = ["0.0.0.0/0"]
 manage_saturn_iam_resources = false
 pods_cidr = "192.168.0.0/16"
 ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICLtp5d/TChrUBYowtivtRtHzIgqMcXgBBpipzfVahr0 ubuntu@saturn-cloud-bastion"
+ssh_lb_allowed_cidrs = ["129.213.33.6/32"]
